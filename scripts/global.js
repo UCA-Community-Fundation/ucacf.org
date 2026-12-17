@@ -70,3 +70,61 @@ function initHeaderScroll() {
     window.addEventListener('scroll', handleScroll);
     handleScroll(); // Check initial position
 }
+
+// Donate popup: every element with [data-donate] (including the header button,
+// which is loaded later) opens a Zelle payment notice instead of the Square page.
+const ZELLE_ACCOUNT = 'finance@UCACF.org';
+
+function openDonateModal() {
+    let modal = document.getElementById('donate-modal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'donate-modal';
+        modal.className = 'donate-modal';
+        modal.innerHTML = `
+            <div class="donate-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title">
+                <button type="button" class="donate-modal-close" aria-label="Close">&times;</button>
+                <h2 id="donate-modal-title">Donate via Zelle</h2>
+                <p>Our online card payment is temporarily unavailable.<br>Please donate through Zelle to:</p>
+                <div class="donate-modal-account">
+                    <span>${ZELLE_ACCOUNT}</span>
+                    <button type="button" class="donate-modal-copy">Copy</button>
+                </div>
+                <p class="donate-modal-note">Please write "for UCACF" in the memo so we know the purpose of your donation.
+                    Thank you for your support!</p>
+            </div>`;
+        document.body.appendChild(modal);
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal || e.target.closest('.donate-modal-close')) closeDonateModal();
+        });
+        modal.querySelector('.donate-modal-copy').addEventListener('click', (e) => {
+            const btn = e.currentTarget;
+            navigator.clipboard.writeText(ZELLE_ACCOUNT).then(() => {
+                btn.textContent = 'Copied!';
+                setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+            }).catch(() => {});
+        });
+    }
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.donate-modal-close').focus();
+}
+
+function closeDonateModal() {
+    const modal = document.getElementById('donate-modal');
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-donate]');
+    if (!trigger) return;
+    e.preventDefault();
+    openDonateModal();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDonateModal();
+});
