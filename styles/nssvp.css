@@ -1,0 +1,483 @@
+/* NSSVP Special Fund page.
+   Buttons, .impact-container and .eyebrow-tag come from index.css */
+
+/* 1. Hero */
+.nssvp-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 80vh;
+    padding: 140px 0 90px;
+    box-sizing: border-box;
+    color: #ffffff;
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 30px 30px,
+        linear-gradient(135deg, #001A72 0%, #00124f 65%, #000a30 100%);
+}
+
+.nssvp-hero-inner {
+    width: 100%;
+    max-width: 1240px;
+    box-sizing: border-box;
+}
+
+.nssvp-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    margin-bottom: 25px;
+    border-left: 3px solid #D81B60;
+    background-color: rgba(255, 255, 255, 0.1);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.nssvp-hero h1 {
+    max-width: 900px;
+    margin: 0 0 25px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 3.6rem;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.nssvp-hero p {
+    max-width: 800px;
+    margin: 0 0 40px;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #e6e9f5;
+}
+
+.nssvp-hero p strong {
+    color: #ffffff;
+}
+
+.nssvp-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* The logo has navy lettering, so show it in white while the header is
+   transparent over the navy hero */
+.site-header:not(.scrolled):not(:hover) .logo-img {
+    filter: brightness(0) invert(1);
+}
+
+/* Shared section layout */
+.nssvp-section {
+    padding: 90px 0;
+    background-color: #ffffff;
+}
+
+.nssvp-section-alt {
+    background-color: #f5f5f7;
+}
+
+.nssvp-heading {
+    max-width: 760px;
+    margin-bottom: 50px;
+}
+
+.nssvp-heading-center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.nssvp-heading h2 {
+    margin: 0;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #222;
+}
+
+.nssvp-heading h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    margin-top: 18px;
+    border-radius: 2px;
+    background-color: #D81B60;
+}
+
+.nssvp-heading-center h2::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nssvp-heading p {
+    margin: 20px 0 0;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #555;
+}
+
+.nssvp-section h3 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    color: #001A72;
+}
+
+.nssvp-section article p,
+.nssvp-panel p,
+.nssvp-panel li,
+.timeline-card p,
+.timeline-card li {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #555;
+}
+
+/* 2. Pillars */
+.pillar-grid,
+.tier-grid,
+.guideline-grid,
+.timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.pillar-card,
+.tier-card,
+.guideline-card,
+.donor-card,
+.timeline-card {
+    box-sizing: border-box;
+    padding: 30px;
+    border: 1px solid #e2e4ec;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.pillar-card {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pillar-card:hover {
+    border-color: #001A72;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.pillar-card-wide {
+    grid-column: span 2;
+    border-top: 4px solid #001A72;
+    background-color: #f5f5f7;
+}
+
+.pillar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.pillar-icon {
+    padding: 12px;
+    border-radius: 10px;
+    background-color: #e8ebf7;
+    color: #001A72;
+    font-size: 28px;
+}
+
+.pillar-number,
+.tier-label,
+.donor-label,
+.timeline-step {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #800000;
+}
+
+.pillar-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #001A72;
+}
+
+/* 3. Grant tiers */
+.tier-card {
+    display: flex;
+    flex-direction: column;
+    border-top: 4px solid #001A72;
+}
+
+.tier-label {
+    margin-bottom: 10px;
+}
+
+.tier-amount {
+    margin-bottom: 15px;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #D81B60;
+}
+
+.tier-match {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #001A72;
+}
+
+.tier-match .material-symbols-outlined {
+    flex-shrink: 0;
+    color: #008A3E;
+}
+
+/* 4. Tabs */
+.nssvp-tabs {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #d5d8e3;
+}
+
+.nssvp-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: -1px;
+    padding: 15px 22px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: none;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.nssvp-tab:hover,
+.nssvp-tab.is-active {
+    color: #001A72;
+}
+
+.nssvp-tab.is-active {
+    border-bottom-color: #D81B60;
+}
+
+.guideline-card {
+    background-color: #f5f5f7;
+}
+
+.guideline-card p + p {
+    margin-top: 12px;
+}
+
+.guideline-card ul,
+.timeline-card ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.guideline-card li + li,
+.timeline-card li + li {
+    margin-top: 8px;
+}
+
+.rubric-card {
+    padding: 35px;
+    border: 1px solid #e2e4ec;
+    border-radius: 12px;
+}
+
+.rubric-item + .rubric-item {
+    margin-top: 28px;
+}
+
+.rubric-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.rubric-title h3 {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.rubric-title span {
+    flex-shrink: 0;
+    font-weight: 700;
+    color: #D81B60;
+}
+
+.rubric-bar {
+    height: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    background-color: #e8ebf7;
+    overflow: hidden;
+}
+
+.rubric-bar div {
+    height: 100%;
+    border-radius: 5px;
+    background-color: #001A72;
+}
+
+.recusal-card {
+    display: flex;
+    gap: 18px;
+    margin-top: 25px;
+    padding: 30px;
+    border-radius: 12px;
+    background-color: #fdeef4;
+}
+
+.recusal-card > .material-symbols-outlined {
+    flex-shrink: 0;
+    font-size: 30px;
+    color: #D81B60;
+}
+
+/* 5. Donors */
+.donor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.donor-card {
+    border-top: 4px solid #D81B60;
+}
+
+.donor-amount {
+    margin: 10px 0 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #001A72;
+}
+
+.donor-card-featured {
+    background-color: #001A72;
+}
+
+.donor-card-featured .donor-label,
+.donor-card-featured .donor-amount,
+.nssvp-section .donor-card-featured p {
+    color: #ffffff;
+}
+
+.nssvp-cta {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.nssvp-cta .btn {
+    display: inline-block;
+}
+
+/* 6. Timeline */
+.timeline-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.timeline-card {
+    border-top: 4px solid #D81B60;
+}
+
+.timeline-step {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.timeline-card .timeline-goal {
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .pillar-grid,
+    .donor-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tier-grid,
+    .guideline-grid,
+    .timeline-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nssvp-hero h1 {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .pillar-grid,
+    .donor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pillar-card-wide {
+        grid-column: auto;
+    }
+
+    .nssvp-section {
+        padding: 60px 0;
+    }
+
+    .nssvp-hero {
+        padding: 120px 0 70px;
+    }
+
+    .nssvp-hero h1 {
+        font-size: 2.1rem;
+    }
+
+    .nssvp-hero p {
+        font-size: 1.05rem;
+    }
+
+    .nssvp-hero-buttons .btn {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .nssvp-heading h2 {
+        font-size: 1.9rem;
+    }
+
+    .nssvp-tab {
+        flex: 1;
+        padding: 12px 10px;
+        font-size: 0.9rem;
+    }
+
+    .rubric-card,
+    .recusal-card {
+        padding: 22px;
+    }
+}
