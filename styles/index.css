@@ -180,6 +180,62 @@
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
 }
 
+/* --- NSSVP SPECIAL FUND SECTION --- */
+
+.nssvp-promo {
+    padding: 90px 0;
+    color: #ffffff;
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 30px 30px,
+        linear-gradient(135deg, #001A72 0%, #00124f 65%, #000a30 100%);
+}
+
+.nssvp-promo-tag {
+    display: inline-block;
+    padding: 8px 16px;
+    margin-bottom: 25px;
+    border-left: 3px solid #D81B60;
+    background-color: rgba(255, 255, 255, 0.1);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.nssvp-promo h2 {
+    max-width: 900px;
+    margin: 0 0 25px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 3rem;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.nssvp-promo p {
+    max-width: 850px;
+    margin: 0 0 40px;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #e6e9f5;
+}
+
+.nssvp-promo p strong {
+    color: #ffffff;
+}
+
+.nssvp-promo-buttons {
+    justify-content: flex-start;
+}
+
+@media (max-width: 768px) {
+    .nssvp-promo {
+        padding: 70px 0;
+    }
+
+    .nssvp-promo h2 {
+        font-size: 2.2rem;
+    }
+}
+
 /* --- IMPACT REPORT SECTION --- */
 
 .impact-section {

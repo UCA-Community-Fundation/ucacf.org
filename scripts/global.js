@@ -75,6 +75,17 @@ function initHeaderScroll() {
 // which is loaded later) opens a Zelle payment notice instead of the Square page.
 const ZELLE_ACCOUNT = 'finance@UCACF.org';
 
+// A page can set <body data-donate-memo="nssvp"> to show NSSVP-only memo instructions.
+function getDonateMemoNote() {
+    if (document.body.dataset.donateMemo === 'nssvp') {
+        return 'Please write "for NSSVP Fund" in the memo so we know the purpose of your donation. ' +
+            'Thank you for your support!';
+    }
+    return 'Please write "for UCACF" in the memo so we know the purpose of your donation. ' +
+        'For donations to the Neighborhood Safety &amp; Street Violence Prevention Special Fund, ' +
+        'please write "for NSSVP Fund". Thank you for your support!';
+}
+
 function openDonateModal() {
     let modal = document.getElementById('donate-modal');
     if (!modal) {
@@ -90,8 +101,7 @@ function openDonateModal() {
                     <span>${ZELLE_ACCOUNT}</span>
                     <button type="button" class="donate-modal-copy">Copy</button>
                 </div>
-                <p class="donate-modal-note">Please write "for UCACF" in the memo so we know the purpose of your donation.
-                    Thank you for your support!</p>
+                <p class="donate-modal-note">${getDonateMemoNote()}</p>
             </div>`;
         document.body.appendChild(modal);
 
