@@ -394,6 +394,14 @@
     display: inline-block;
 }
 
+/* FAQ links */
+.nssvp-faq-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
 /* 6. Timeline */
 .timeline-grid {
     margin: 0;
